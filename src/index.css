@@ -1,0 +1,329 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: dark;
+  background: #111;
+  color: #eee;
+}
+
+body {
+  margin: 0;
+  /* Keep clear of the phone's status bar and notch. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 1rem 1rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Browser only: the Pixoo copy sits to the left of the controls, and moves
+   above them when the window is too narrow for both. */
+.display-and-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* 10x the Pixoo's 64 pixels, so every LED is the same size on screen
+   (it shrinks to fit narrower windows). */
+.preview {
+  width: min(640px, 100%);
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  border: 1px solid #333;
+}
+
+/* The menu: four big buttons, + - on top and x / below. */
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: min(100%, 24rem);
+}
+
+.menu button {
+  aspect-ratio: 1;
+  font: inherit;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 18px;
+  border: 5px solid;
+  background: #1a1a1a;
+  touch-action: manipulation;
+}
+
+.menu button:active {
+  background: #333;
+}
+
+/* A round: the answer so far, the number pad, and the check mark or cross. */
+.round {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: min(100%, 24rem);
+}
+
+.answer-line {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.answer-line .count {
+  color: #888;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
+.answer-line .typed {
+  flex: 1;
+  text-align: right;
+  font-size: 3.2rem;
+  font-weight: 700;
+  padding: 0.2rem 1rem;
+  border: 3px solid;
+  border-radius: 12px;
+  background: #000;
+  color: #ffdc28;
+  white-space: pre;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.keypad button {
+  aspect-ratio: 4 / 3;
+  font: inherit;
+  font-size: 2.6rem;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 3px solid #555;
+  background: #1e1e1e;
+  color: #eee;
+  touch-action: manipulation;
+}
+
+.keypad button:active {
+  background: #444;
+}
+
+.keypad button.back {
+  color: #aaa;
+}
+
+.keypad button.enter {
+  color: #fff;
+}
+
+.feedback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  font-size: 14rem;
+  font-weight: 700;
+  line-height: 1;
+  background: rgba(10, 10, 10, 0.92);
+}
+
+.feedback.right {
+  color: #28dc5a;
+}
+
+.feedback.wrong {
+  color: #f03232;
+}
+
+.feedback small {
+  font-size: 4rem;
+  color: #28dc5a;
+}
+
+/* The score after 20 problems. */
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.score .big {
+  font-size: 8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score .big small {
+  font-size: 3rem;
+  color: #888;
+}
+
+.score .stars {
+  font-size: 3.5rem;
+  color: #ffdc28;
+}
+
+.score .stars span {
+  color: #333;
+}
+
+.score button {
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 0.6rem 3rem;
+  border-radius: 12px;
+  border: none;
+  background: #e8414f;
+  color: #fff;
+}
+
+.muted {
+  color: #999;
+  text-align: center;
+}
+
+/* The setup screen that asks for the Pixoo's address. */
+.setup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: min(100%, 26rem);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.setup h1 {
+  margin: 0;
+}
+
+.setup p,
+.setup ol {
+  margin: 0;
+}
+
+.setup .muted {
+  text-align: left;
+}
+
+.setup input {
+  font: inherit;
+  font-size: 1.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 2px solid #555;
+  background: #1a1a1a;
+  color: inherit;
+}
+
+.setup button {
+  font: inherit;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 2px solid #e8414f;
+  background: #e8414f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.setup button:disabled {
+  opacity: 0.5;
+}
+
+.setup button.secondary {
+  background: none;
+  border-color: #555;
+  color: #ddd;
+  font-weight: 400;
+}
+
+/* The settings page reuses the setup screen's look. */
+.settings h2 {
+  margin: 0.8rem 0 0;
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+.settings .row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.settings .row button {
+  flex: 1;
+}
+
+/* The hold buttons (stop, settings), along the bottom of the screen. */
+.hold-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.hold-bar .hold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font: inherit;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #161616;
+  color: #999;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.hold-bar .hold .fill {
+  position: absolute;
+  inset: 0;
+  background: #444;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition-property: transform;
+  transition-timing-function: linear;
+  z-index: -1;
+}
+
+.hold-bar .hold.holding .fill {
+  transform: scaleX(1);
+}
+
+.hold-bar .hold.holding {
+  color: #fff;
+}
+
+.error {
+  color: #ff6b6b;
+  text-align: center;
+}
